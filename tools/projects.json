@@ -1,0 +1,47 @@
+{
+  "banner": {
+    "title": "The Vecto Suite",
+    "subtitle": "Open-Source AI Systems, Guardrails & Agent Workspaces",
+    "footer_pills": [
+      "MIT Open Source",
+      "Claude Code",
+      "Codex",
+      "Antigravity",
+      "MCP"
+    ]
+  },
+  "projects": [
+    {
+      "name": "VectoSpec",
+      "tagline": "Plan & Guardrails",
+      "logo": "assets/logos/vectospec-logo.svg",
+      "summary": "Keeps AI coding tools on scope, on budget, and ready to launch",
+      "stack": "Python, MIT",
+      "repo_url": "https://github.com/robbendana/vectospec",
+      "section": "suite",
+      "featured_in_banner": true
+    },
+    {
+      "name": "VectoCheck",
+      "tagline": "Allow · Ask · Block",
+      "logo": "assets/logos/vectocheck-logo.svg",
+      "summary": "Puts an Allow, Ask, or Block safety gate in front of AI agents",
+      "stack": "Python + Rust, MIT",
+      "repo_url": "https://github.com/robbendana/vectocheck",
+      "live_label": "Live MCP",
+      "live_url": "https://vectocheck.vercel.app",
+      "section": "suite",
+      "featured_in_banner": true
+    },
+    {
+      "name": "VectoBots",
+      "tagline": "Private Agent Team",
+      "logo": "assets/logos/vectobots-icon.svg",
+      "summary": "Runs a private multi-bot workspace on your own server with voice and memory",
+      "stack": "Rust + Web, MIT",
+      "repo_url": "https://github.com/robbendana/vectobots",
+      "section": "suite",
+      "featured_in_banner": true
+    }
+  ]
+}

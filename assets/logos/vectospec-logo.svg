@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="VectoSpec logo mark">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#1A2233"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </radialGradient>
+    <linearGradient id="rail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#bg)"/>
+  <path d="M62 46 H92 C92 78 106 94 126 112 L106 130 C78 106 62 84 62 46 Z" fill="url(#rail)"/>
+  <path d="M62 210 H92 C92 178 106 162 126 144 L106 126 C78 150 62 172 62 210 Z" fill="url(#rail)"/>
+  <path d="M108 46 H138 C142 74 166 96 196 120 C201 124 201 132 196 136 C166 160 142 182 138 210 H108 C114 176 136 152 162 128 C136 104 114 80 108 46 Z" fill="url(#rail)"/>
+  <polygon points="128,104 152,128 128,152 104,128" fill="url(#amber)"/>
+  <polyline points="128,104 152,128 128,152" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,22 +1,26 @@
 <p align="center">
-  <img src="assets/vecto-suite-banner.jpg" alt="The Vecto Suite — Open-Source AI Agent Guardrails & Private Workspaces" width="100%" />
+  <img src="assets/vecto-suite-banner.png" alt="The Vecto Suite — Open-Source AI Systems, Guardrails & Agent Workspaces" width="100%" />
 </p>
 
 # Roberto Bendana
 
-I build open-source guardrails and self-hosted AI agent systems for small teams of 5 to 25 people.
+I am a highly creative builder with a background as an organizational psychologist and executive coach, designing open-source AI systems.
 
-My background is organizational psychology and executive coaching. After 2,400+ coaching hours across 500+ leaders, I started building the tools I wished small companies actually had. Most teams buy AI subscriptions and get stuck right away. Work scatters across apps, nobody tracks spend, and people feel nervous about letting an assistant touch real data. I want small teams to own their AI tools without handing everything over to a black box.
+Across 2,400+ coaching hours with more than 500 leaders, I saw the human side of AI adoption decide whether any tool actually gets used. Building software lets me take original ideas from a blank page to a working tool. Ideas move fast with AI, yet projects scatter quickly without clear structure.
 
-Everything below runs in plain English across Claude Code, Codex, Antigravity, and standard MCP setups.
+Two priorities guide everything I build: sound architectural structure and coherence underneath, paired with thoughtful design for the people using it. Strong systems design improves effectiveness and practical efficiency without making tools harder to steer.
 
+Everything below lives inside The Vecto Suite and runs in plain English across Claude Code, Codex, Antigravity, and standard MCP setups.
+
+<!-- PROJECTS:START -->
 ## The Vecto Suite
 
-| Project | What it does | Stack | Link |
-|---|---|---|---|
-| **VectoSpec** | Keeps AI coding tools on scope, on budget, and ready to launch | Python, MIT | [robbendana/vectospec](https://github.com/robbendana/vectospec) |
-| **VectoCheck** | Puts an Allow, Ask, or Block safety gate in front of AI agents | Python + Rust, MIT | [robbendana/vectocheck](https://github.com/robbendana/vectocheck) · [Live MCP](https://vectocheck.vercel.app) |
-| **VectoBots** | Runs a private multi-bot workspace on your own server with voice and memory | Rust + Web, MIT | [robbendana/vectobots](https://github.com/robbendana/vectobots) |
+| | Project | What it does | Stack | Link |
+| :---: | :--- | :--- | :--- | :--- |
+| <a href="https://github.com/robbendana/vectospec"><img src="assets/logos/vectospec-logo.svg" alt="VectoSpec logo" width="32" height="32" /></a> | **[VectoSpec](https://github.com/robbendana/vectospec)** | Keeps AI coding tools on scope, on budget, and ready to launch | Python, MIT | [Repo](https://github.com/robbendana/vectospec) |
+| <a href="https://github.com/robbendana/vectocheck"><img src="assets/logos/vectocheck-logo.svg" alt="VectoCheck logo" width="32" height="32" /></a> | **[VectoCheck](https://github.com/robbendana/vectocheck)** | Puts an Allow, Ask, or Block safety gate in front of AI agents | Python + Rust, MIT | [Repo](https://github.com/robbendana/vectocheck) &middot; [Live MCP](https://vectocheck.vercel.app) |
+| <a href="https://github.com/robbendana/vectobots"><img src="assets/logos/vectobots-icon.svg" alt="VectoBots logo" width="32" height="32" /></a> | **[VectoBots](https://github.com/robbendana/vectobots)** | Runs a private multi-bot workspace on your own server with voice and memory | Rust + Web, MIT | [Repo](https://github.com/robbendana/vectobots) |
+<!-- PROJECTS:END -->
 
 ```mermaid
 flowchart LR
