@@ -40,6 +40,28 @@ def logo_data_uri(logo_rel_path: str) -> str:
     return f"data:{mime};base64,{encoded}"
 
 
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int] | None:
+    """Parse a #RRGGBB hex color string into an (R, G, B) tuple."""
+    cleaned = hex_color.strip().lstrip("#")
+    if len(cleaned) != 6:
+        return None
+    try:
+        return (int(cleaned[0:2], 16), int(cleaned[2:4], 16), int(cleaned[4:6], 16))
+    except ValueError:
+        return None
+
+
+def _badge_styles(status: str, is_light: bool) -> str:
+    """Return inline CSS colors for a card's status pill."""
+    if status == "coming_next":
+        if is_light:
+            return "color: #B45309; background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.35);"
+        return "color: #FBBF24; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.34);"
+    if is_light:
+        return "color: #047857; background: rgba(16, 185, 129, 0.10); border-color: rgba(16, 185, 129, 0.30);"
+    return "color: #34D399; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.32);"
+
+
 def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     """Build self-contained HTML for the 1200x560 banner canvas in 'light' or 'carbon'."""
     is_light = theme == "light"
@@ -72,23 +94,23 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     count = len(featured)
 
     if count <= 3:
-        card_pad = "30px 22px 28px"
-        logo_size = 96
-        title_size = 27
-        tag_size = 16
+        card_pad = "22px 20px 24px"
+        logo_size = 86
+        title_size = 26
+        tag_size = 15
         gap = 52
         show_rail = count >= 2
         grid_max_width = 980
         card_basis = None
     elif count == 4:
-        card_pad = "18px 20px 18px"
-        logo_size = 64
-        title_size = 22
-        tag_size = 14
+        card_pad = "20px 14px 20px"
+        logo_size = 68
+        title_size = 21
+        tag_size = 13.5
         gap = 20
         show_rail = False
-        grid_max_width = 760
-        card_basis = "calc((100% - 20px) / 2)"
+        grid_max_width = 1080
+        card_basis = None
     else:
         card_pad = "16px 16px 16px"
         logo_size = 56
@@ -103,10 +125,30 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     for index, proj in enumerate(featured):
         name = html.escape(proj["name"])
         tagline = html.escape(proj.get("tagline", ""))
+        badge = html.escape(proj.get("badge", ""))
+        status = proj.get("status", "live")
+        rgb = _hex_to_rgb(proj.get("accent", ""))
+        card_inline_parts = []
+        if rgb:
+            r, g, b = rgb
+            if is_light:
+                card_inline_parts.append(f"border-color: rgba({r}, {g}, {b}, 0.28);")
+            else:
+                card_inline_parts.append(
+                    f"background: radial-gradient(120% 72% at 50% 0%, rgba({r}, {g}, {b}, 0.10) 0%, {card_bg} 68%);"
+                )
+                card_inline_parts.append(f"border-color: rgba({r}, {g}, {b}, 0.30);")
+        card_style_attr = f' style="{" ".join(card_inline_parts)}"' if card_inline_parts else ""
+        badge_html = (
+            f'<span class="card-badge" style="{_badge_styles(status, is_light)}">{badge}</span>'
+            if badge
+            else ""
+        )
         uri = logo_data_uri(proj["logo"])
         cards_html.append(
             f"""
-            <article class="card">
+            <article class="card"{card_style_attr}>
+              {badge_html}
               <div class="logo-wrap">
                 <img src="{uri}" alt="{name} logo" />
               </div>
@@ -121,8 +163,8 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
             )
 
     compact_mode = count >= 4
-    header_mb = "20px" if compact_mode else "38px"
-    footer_mt = "20px" if compact_mode else "38px"
+    header_mb = "18px" if compact_mode else "26px"
+    footer_mt = "20px" if compact_mode else "26px"
     grid_cols = (
         "minmax(0, 1fr) 52px minmax(0, 1fr) 52px minmax(0, 1fr)"
         if (show_rail and count == 3)
@@ -132,10 +174,10 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
         f"""
     display: grid;
     grid-template-columns: {grid_cols};
-    gap: 0px;
+    gap: {gap if not show_rail else 0}px;
     align-items: stretch;
         """
-        if show_rail
+        if (show_rail or count == 4)
         else f"""
     display: flex;
     flex-wrap: wrap;
@@ -178,7 +220,7 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 64px;
+    padding: 30px 64px;
     background: {bg_canvas};
   }}
   .canvas::before {{
@@ -199,15 +241,15 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     margin-bottom: {header_mb};
   }}
   h1 {{
-    font-size: 54px;
+    font-size: 48px;
     line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.028em;
     color: {title_col};
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }}
   .subtitle {{
-    font-size: 21px;
+    font-size: 19.5px;
     line-height: 1.35;
     font-weight: 400;
     letter-spacing: -0.005em;
@@ -261,6 +303,19 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     text-align: center;
     box-shadow: {card_shadow};
   }}
+  .card-badge {{
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin-bottom: {"10px" if compact_mode else "14px"};
+  }}
   .logo-wrap {{
     width: {logo_size}px;
     height: {logo_size}px;
@@ -271,7 +326,7 @@ def build_banner_html(data: dict[str, Any], theme: str = "carbon") -> str:
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: {"12px" if compact_mode else "18px"};
+    margin-bottom: {"10px" if compact_mode else "14px"};
     filter: drop-shadow({logo_shadow});
   }}
   .logo-wrap img {{
@@ -383,25 +438,32 @@ def render_banner(
 
 
 def format_table(projects: list[dict[str, Any]]) -> str:
-    """Render a 5-column Markdown project table with original clickable logos."""
+    """Render a 6-column Markdown project table with original logos and status badges."""
     lines = [
-        "| | Project | What it does | Stack | Link |",
-        "| :---: | :--- | :--- | :--- | :--- |",
+        "| | Project | Status | What it does | Stack | Link |",
+        "| :---: | :--- | :--- | :--- | :--- | :--- |",
     ]
     for proj in projects:
         name = proj["name"]
         logo = proj["logo"]
-        repo_url = proj["repo_url"]
+        repo_url = proj.get("repo_url", "").strip()
         summary = proj["summary"]
         stack = proj["stack"]
-        logo_cell = f'<a href="{repo_url}"><img src="{logo}" alt="{name} logo" width="32" height="32" /></a>'
-        name_cell = f"**[{name}]({repo_url})**"
-        links = [f"[Repo]({repo_url})"]
-        if proj.get("live_url"):
-            live_label = proj.get("live_label", "Live")
-            links.append(f"[{live_label}]({proj['live_url']})")
-        link_cell = " &middot; ".join(links)
-        lines.append(f"| {logo_cell} | {name_cell} | {summary} | {stack} | {link_cell} |")
+        badge = proj.get("badge", "LIVE")
+        status_cell = f"`{badge}`"
+        if repo_url:
+            logo_cell = f'<a href="{repo_url}"><img src="{logo}" alt="{name} logo" width="32" height="32" /></a>'
+            name_cell = f"**[{name}]({repo_url})**"
+            links = [f"[Repo]({repo_url})"]
+            if proj.get("live_url"):
+                live_label = proj.get("live_label", "Live")
+                links.append(f"[{live_label}]({proj['live_url']})")
+            link_cell = " &middot; ".join(links)
+        else:
+            logo_cell = f'<img src="{logo}" alt="{name} logo" width="32" height="32" />'
+            name_cell = f"**{name}**"
+            link_cell = proj.get("coming_label", "Standalone Repo")
+        lines.append(f"| {logo_cell} | {name_cell} | {status_cell} | {summary} | {stack} | {link_cell} |")
     return "\n".join(lines)
 
 
@@ -411,7 +473,7 @@ def build_projects_markdown(data: dict[str, Any]) -> str:
     suite = [p for p in all_projects if p.get("section", "suite") == "suite"]
     more = [p for p in all_projects if p.get("section") == "more"]
 
-    blocks = ["## The Vecto Suite", "", format_table(suite)]
+    blocks = ["## The Vecto Open-Source Suite", "", format_table(suite)]
     if more:
         blocks.extend(["", "## More Projects", "", format_table(more)])
     return "\n".join(blocks)

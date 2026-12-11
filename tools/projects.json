@@ -1,31 +1,40 @@
 {
   "banner": {
-    "title": "The Vecto Suite",
-    "subtitle": "Open-Source AI Systems, Guardrails & Agent Workspaces",
+    "title": "The Vecto Open-Source Suite",
+    "subtitle": "Free, Self-Hosted & Forkable MIT Tools · Bring Your Own AI",
     "footer_pills": [
       "MIT Open Source",
+      "Antigravity",
       "Claude Code",
       "Codex",
-      "Antigravity",
-      "MCP"
+      "MCP",
+      "rbendana.com"
     ]
   },
   "projects": [
     {
       "name": "VectoSpec",
-      "tagline": "Plan & Guardrails",
+      "badge": "LIVE",
+      "status": "live",
+      "accent": "#818CF8",
+      "tagline": "4-Gate Specs & Shared Memory",
       "logo": "assets/logos/vectospec-logo.svg",
-      "summary": "Keeps AI coding tools on scope, on budget, and ready to launch",
-      "stack": "Python, MIT",
+      "summary": "Express and Full Mode build guardrails, 4 human checkpoints, plus portable memory across AI coding tools",
+      "stack": "Python Stdlib, MIT",
       "repo_url": "https://github.com/robbendana/vectospec",
+      "live_label": "Case Study #03",
+      "live_url": "https://github.com/robbendana/vectospec/blob/main/case-studies/VectoSpec-Case-Study-03-Report.pdf",
       "section": "suite",
       "featured_in_banner": true
     },
     {
       "name": "VectoCheck",
-      "tagline": "Allow · Ask · Block",
+      "badge": "LIVE",
+      "status": "live",
+      "accent": "#10B981",
+      "tagline": "Build-Time & Runtime Safety Gate",
       "logo": "assets/logos/vectocheck-logo.svg",
-      "summary": "Puts an Allow, Ask, or Block safety gate in front of AI agents",
+      "summary": "Zero-dependency rule checker plus self-hosted Allow, Ask Human, and Block MCP gateway with tamper-evident logs",
       "stack": "Python + Rust, MIT",
       "repo_url": "https://github.com/robbendana/vectocheck",
       "live_label": "Live MCP",
@@ -35,13 +44,31 @@
     },
     {
       "name": "VectoBots",
-      "tagline": "Private Agent Team",
+      "badge": "LIVE",
+      "status": "live",
+      "accent": "#38BDF8",
+      "tagline": "Self-Hosted Multi-Bot AI HQ",
       "logo": "assets/logos/vectobots-icon.svg",
-      "summary": "Runs a private multi-bot workspace on your own server with voice and memory",
+      "summary": "Private server AI team with 4-mode EN/ES voice, Visual Review Boards, live virtual desktops, and unified safety shield",
       "stack": "Rust + Web, MIT",
       "repo_url": "https://github.com/robbendana/vectobots",
+      "live_label": "Releases",
+      "live_url": "https://github.com/robbendana/vectobots/releases",
       "section": "suite",
       "featured_in_banner": true
+    },
+    {
+      "name": "VectoCode",
+      "badge": "COMING NEXT",
+      "status": "coming_next",
+      "accent": "#F59E0B",
+      "tagline": "Local-First Multi-Agent Coding App",
+      "logo": "assets/logos/vectocode-icon.svg",
+      "summary": "Open-source local AI coding app (in the spirit of T3 Code and Conductor) for your own Claude Code, Codex, or Antigravity binaries plus API keys, with orchestration and swarm layers, live voice steering, plus live previews",
+      "stack": "Rust + Tauri v2, MIT",
+      "repo_url": "",
+      "section": "suite",
+      "featured_in_banner": false
     }
   ]
 }

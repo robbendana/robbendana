@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Google Antigravity logo">
+  <defs>
+    <clipPath id="agy-arch">
+      <path d="M 50 12 C 63 12, 68 38, 76 58 C 81 71, 88 79, 89 84 C 90 88, 84 90, 77 84 C 68 76, 61 57, 50 57 C 39 57, 32 76, 23 84 C 16 90, 10 88, 11 84 C 12 79, 19 71, 24 58 C 32 38, 37 12, 50 12 Z" />
+    </clipPath>
+    <linearGradient id="agy-blue-base" x1="50" y1="22" x2="50" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A90F5" />
+      <stop offset="55%" stop-color="#4285F4" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <radialGradient id="agy-green-glow" cx="0.28" cy="0.42" r="0.34">
+      <stop offset="0%" stop-color="#34A853" stop-opacity="0.98" />
+      <stop offset="55%" stop-color="#34A853" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="agy-yellow-glow" cx="0.44" cy="0.22" r="0.30">
+      <stop offset="0%" stop-color="#FBBC04" stop-opacity="1" />
+      <stop offset="55%" stop-color="#FACC15" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FBBC04" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="agy-red-glow" cx="0.64" cy="0.28" r="0.34">
+      <stop offset="0%" stop-color="#EA4335" stop-opacity="1" />
+      <stop offset="52%" stop-color="#EF4444" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="agy-violet-tint" cx="0.70" cy="0.54" r="0.30">
+      <stop offset="0%" stop-color="#9B6BFF" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#agy-arch)">
+    <rect x="0" y="0" width="100" height="100" fill="url(#agy-blue-base)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#agy-green-glow)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#agy-yellow-glow)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#agy-red-glow)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#agy-violet-tint)" />
+  </g>
+</svg>
